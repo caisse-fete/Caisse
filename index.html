@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caisse de la fête</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1 id="titre-fete">Caisse de la fête</h1>
+    <div class="boutons-entete">
+      <button id="btn-tickets" class="btn-entete">Tickets</button>
+      <button id="btn-dettes" class="btn-entete">Dettes</button>
+      <button id="btn-modifier" class="btn-entete">Modifier les produits</button>
+      <!-- Toujours tout à droite, visible seulement quand un onglet est ouvert -->
+      <button id="btn-retour" class="btn-entete btn-retour" hidden>Retour à la caisse</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Zone de gauche : un bouton par produit -->
+    <section>
+      <h2>Produits</h2>
+
+      <!-- Quantité à ajouter au prochain clic (vide = 1) -->
+      <div id="zone-quantite">
+        <label for="quantite">Quantité :</label>
+        <input id="quantite" type="number" min="1" step="1" placeholder="1">
+        <span class="aide">Laisse vide pour ajouter 1</span>
+      </div>
+      <div id="produits">
+        <!-- Les boutons seront créés ici par le JavaScript -->
+      </div>
+    </section>
+
+    <!-- Zone de droite : la commande en cours -->
+    <section id="commande">
+      <h2>Commande</h2>
+      <ul id="lignes-commande">
+        <!-- Les produits commandés apparaissent ici -->
+      </ul>
+      <p class="ligne-total">Total : <strong id="total">0,00 €</strong></p>
+
+      <!-- Mode de paiement (peut être désactivé en mode modification) -->
+      <div id="zone-paiement">
+        <span>Paiement :</span>
+        <div class="choix-paiement">
+          <button type="button" class="btn-paiement" data-paiement="Liquide">Liquide</button>
+          <button type="button" class="btn-paiement" data-paiement="Bancontact">Bancontact</button>
+        </div>
+      </div>
+      <p id="message-commande" class="form-message"></p>
+
+      <!-- État de l'enregistrement des tickets dans le dossier -->
+      <div id="etat-dossier"></div>
+      <div class="actions-commande">
+        <button id="btn-imprimer">Imprimer</button>
+        <button id="btn-nouvelle">Nouvelle commande</button>
+      </div>
+      <button id="btn-dette" class="btn-dette">Mettre en dette</button>
+
+      <!-- Les 5 derniers tickets imprimés -->
+      <div class="bloc-historique">
+        <h3>Derniers tickets</h3>
+        <p id="info-historique" class="info-historique"></p>
+        <ul id="liste-historique"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- L'onglet Tickets : le détail de chaque ticket de la fête actuelle -->
+  <section id="vue-tickets" class="vue-dettes vue-tickets" hidden>
+    <h2 id="titre-tickets">Tickets</h2>
+    <div id="resume-tickets" class="resume-tickets"></div>
+    <p id="info-tickets" class="info-historique"></p>
+    <div id="liste-tickets" class="liste-tickets"></div>
+  </section>
+
+  <!-- L'onglet Dettes : qui doit combien, et ce qui a déjà été remboursé -->
+  <section id="vue-dettes" class="vue-dettes" hidden>
+    <h2>Dettes</h2>
+    <p class="aide">Tape le montant rendu dans « Nouveau remboursement ». Clique sur un nom pour voir son historique.</p>
+    <table class="tableau-dettes">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Dû</th>
+          <th>Remboursé</th>
+          <th>Reste</th>
+          <th>Nouveau remboursement</th>
+        </tr>
+      </thead>
+      <tbody id="corps-dettes"></tbody>
+      <tfoot id="pied-dettes"></tfoot>
+    </table>
+  </section>
+
+  <!-- Le ticket qui sera imprimé (étape 3) -->
+  <div id="ticket"></div>
+
+  <!-- La liste des personnes pour mettre une commande en dette -->
+  <div id="fenetre-dette" class="fenetre-fond" hidden>
+    <div class="fenetre-code fenetre-dette">
+      <h2>Mettre en dette</h2>
+      <p class="aide">Clique sur une personne pour lui ajouter la commande.</p>
+      <ul id="liste-personnes" class="liste-personnes"></ul>
+      <form id="form-personne" class="form-categorie">
+        <input id="champ-personne" type="text" placeholder="Nouvelle personne">
+        <button type="submit">Ajouter</button>
+        <p id="message-personne" class="form-message"></p>
+      </form>
+      <button type="button" id="btn-annuler-dette" class="btn-annuler-code">Annuler</button>
+    </div>
+  </div>
+
+  <!-- Le clavier à code pour entrer en mode modification -->
+  <div id="fenetre-code" class="fenetre-fond" hidden>
+    <div class="fenetre-code">
+      <h2>Code d'accès</h2>
+      <p id="raison-code" class="raison-code"></p>
+      <div id="points-code" class="points-code">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p id="message-code" class="message-code"></p>
+      <div id="clavier-code" class="clavier-code">
+        <!-- Les touches sont créées par le JavaScript -->
+      </div>
+      <button type="button" id="btn-annuler-code" class="btn-annuler-code">Annuler</button>
+    </div>
+  </div>
+
+  <!-- menu.js d'abord : il définit le menu de départ utilisé par script.js -->
+  <script src="menu.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "categories": ["Boissons", "Snacks", "Desserts"],
+  "sauces": ["Ketchup", "Mayonnaise", "Andalouse", "Samouraï", "Américaine"],
+  "produits": [
+    { "nom": "Bière", "prix": 2.5, "categorie": "Boissons", "sauce": false },
+    { "nom": "Vin", "prix": 3, "categorie": "Boissons", "sauce": false },
+    { "nom": "Soda", "prix": 1.5, "categorie": "Boissons", "sauce": false },
+    { "nom": "Eau", "prix": 1, "categorie": "Boissons", "sauce": false },
+    { "nom": "Frites", "prix": 2.5, "categorie": "Snacks", "sauce": true },
+    { "nom": "Hot-dog", "prix": 3, "categorie": "Snacks", "sauce": true },
+    { "nom": "Croque-monsieur", "prix": 3.5, "categorie": "Snacks", "sauce": false },
+    { "nom": "Crêpe", "prix": 2, "categorie": "Desserts", "sauce": false },
+    { "nom": "Gaufre", "prix": 2, "categorie": "Desserts", "sauce": false }
+  ]
+}
