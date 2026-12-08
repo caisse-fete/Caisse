@@ -1,0 +1,169 @@
+/* ======================================================================
+   fenetres.css : les fenêtres (code d'accès, mettre en dette)
+   ====================================================================== */
+
+/* ---------- Fenêtres (code d'accès, dettes) ---------- */
+.fenetre-fond {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(20, 20, 22, 0.45);
+}
+
+.fenetre-fond[hidden] {
+  display: none;
+}
+
+.fenetre-code {
+  width: 300px;
+  padding: 24px;
+  background: var(--carte);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.fenetre-code h2 {
+  margin: 0 0 14px;
+}
+
+.points-code {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.points-code span {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--encre);
+  border-radius: 50%;
+}
+
+.points-code span.rempli {
+  background: var(--encre);
+}
+
+.raison-code {
+  margin: -4px 0 12px;
+  font-size: 14px;
+  color: var(--discret);
+}
+
+.raison-code:empty {
+  display: none;
+}
+
+.message-code {
+  min-height: 20px;
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--danger);
+}
+
+.clavier-code {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.touche-code {
+  height: 58px;
+  font-size: 22px;
+  border: none;
+  border-radius: 50px;
+  background: var(--gris);
+}
+
+.touche-code:hover {
+  background: var(--ligne);
+}
+
+.touche-code:active {
+  transform: scale(0.95);
+}
+
+.touche-code:last-child {
+  grid-column: 2;
+}
+
+.btn-annuler-code {
+  margin-top: 14px;
+  padding: 10px 20px;
+  font-size: 15px;
+  border: none;
+  background: none;
+  color: var(--discret);
+}
+
+.btn-annuler-code:hover {
+  color: var(--encre);
+}
+
+.secoue {
+  animation: secousse 0.4s;
+}
+
+@keyframes secousse {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secoue { animation: none; }
+  button { transition: none; }
+}
+
+/* Fenêtre "Mettre en dette" */
+.fenetre-dette {
+  width: 360px;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.fenetre-dette h2 {
+  text-align: center;
+}
+
+.liste-personnes {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.btn-personne {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 1.5px solid var(--ligne);
+  border-radius: 10px;
+  background: var(--carte);
+}
+
+.btn-personne:hover {
+  border-color: var(--danger);
+}
+
+.dette-total {
+  color: var(--discret);
+  white-space: nowrap;
+}
+
+.fenetre-dette .form-categorie {
+  margin-top: 10px;
+}
+
+.fenetre-dette .btn-annuler-code {
+  display: block;
+  margin: 12px auto 0;
+}
