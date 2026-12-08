@@ -4,7 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Caisse de la fête</title>
-  <link rel="stylesheet" href="style.css">
+  <!-- La mise en forme, découpée par partie (le ticket en dernier) -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/produits.css">
+  <link rel="stylesheet" href="css/edition.css">
+  <link rel="stylesheet" href="css/commande.css">
+  <link rel="stylesheet" href="css/fenetres.css">
+  <link rel="stylesheet" href="css/onglets.css">
+  <link rel="stylesheet" href="css/ticket.css">
 </head>
 <body>
 
@@ -51,6 +58,10 @@
           <button type="button" class="btn-paiement" data-paiement="Bancontact">Bancontact</button>
         </div>
       </div>
+      <!-- Un commentaire facultatif, imprimé sur le ticket s'il n'est pas vide -->
+      <textarea id="commentaire" class="champ-commentaire" rows="2" maxlength="200"
+                placeholder="Commentaire (facultatif, ex : sans oignons, table 4)"></textarea>
+
       <p id="message-commande" class="form-message"></p>
 
       <!-- État de l'enregistrement des tickets dans le dossier -->
@@ -131,8 +142,23 @@
     </div>
   </div>
 
-  <!-- menu.js d'abord : il définit le menu de départ utilisé par script.js -->
+  <!-- menu.js d'abord : il définit le menu de départ utilisé par le code -->
   <script src="menu.js"></script>
-  <script src="script.js"></script>
+  <!-- Le code, découpé par partie. L'ordre compte : etat.js en premier, demarrage.js en dernier -->
+  <script src="js/etat.js"></script>
+  <script src="js/outils.js"></script>
+  <script src="js/code-acces.js"></script>
+  <script src="js/produits.js"></script>
+  <script src="js/reglages.js"></script>
+  <script src="js/import-export.js"></script>
+  <script src="js/commande.js"></script>
+  <script src="js/impression.js"></script>
+  <script src="js/historique.js"></script>
+  <script src="js/fusion.js"></script>
+  <script src="js/dossier-tickets.js"></script>
+  <script src="js/dettes.js"></script>
+  <script src="js/onglet-tickets.js"></script>
+  <script src="js/onglets.js"></script>
+  <script src="js/demarrage.js"></script>
 </body>
 </html>
